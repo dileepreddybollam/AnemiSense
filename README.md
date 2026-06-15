@@ -36,8 +36,8 @@ AnemiSense uses a MobileNetV2 deep learning model to analyze the conjunctiva (in
                                                 │  └─────────────────┘  │
                                                 │                       │
                                                 │  ┌─────────────────┐  │
-                                                │  │ NVIDIA NIM      │  │
-                                                │  │ Step 3.7 Flash  │  │
+                                                │  │   Chatbot      │  │
+                                                │  │                 │  │
                                                 │  └─────────────────┘  │
                                                 └───────────────────────┘
 ```
