@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Navbar from '../components/Navbar'
+import DetectionUploader from '../components/DetectionUploader'
+---
+
+<Layout title="Detect Anemia — AnemiSense" description="Upload your eye image and get instant AI-powered anemia screening results.">
+  <Navbar client:load />
+  <main class="pt-16">
+    <section class="py-8 md:py-10">
+      <div class="max-w-[1400px] mx-auto px-5 md:px-8 w-full">
+        <div class="mb-6">
+          <a href="/" class="text-xs font-medium text-zinc-500 hover:text-zinc-300 transition-colors mb-3 inline-block">
+            &larr; Back to home
+          </a>
+          <h1 class="text-2xl md:text-3xl font-black tracking-tighter text-zinc-50 mb-1">
+            Anemia Detection
+          </h1>
+          <p class="text-sm text-zinc-400 max-w-[55ch]">
+            Upload a photo or use your camera to scan your lower eyelid conjunctiva.
+          </p>
+        </div>
+        <DetectionUploader client:load />
+      </div>
+    </section>
+  </main>
+</Layout>

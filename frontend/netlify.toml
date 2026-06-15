@@ -1,0 +1,26 @@
+[build]
+  publish = "dist"
+  command = "npm run build"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Proxy /api/predict through serverless function (keeps HF token secure)
+# force = true ensures this takes priority over the SPA fallback
+[[redirects]]
+  from = "/api/predict"
+  to = "/.netlify/functions/predict"
+  status = 200
+  force = true
+
+# Edge function for streaming chat (no timeout)
+[[edge_functions]]
+  function = "chat"
+  path = "/api/chat"
+
+# SPA-like fallback for Astro pages
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
